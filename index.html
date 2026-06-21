@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hassan Zeyad — Premium English to Arabic Translator</title>
+<meta name="description" content="Hassan Zeyad — Premium English to Arabic Translator, Localizer and Content Writer. Top Rated Seller on Fiverr. Words carved to last." />
+
+<!-- Google Fonts — Cinzel (display, light), Cormorant Garamond (body), Amiri (Arabic) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THEME — Black & Gold only
+   ============================================================ */
+:root{
+  --black-0:#0a0a0a;
+  --black-1:#0d0d0d;
+  --black-2:#141414;
+  --black-3:#1a1814;
+  --gold:#c9a227;
+  --gold-2:#d4af37;
+  --gold-hi:#f1d79a;
+  --gold-deep:#8a7320;
+  --ivory:#ece6d8;
+  --ivory-hi:#f5f1e6;
+  --muted:#9c9588;
+  --hair:rgba(201,162,39,.22);
+  --hair-soft:rgba(201,162,39,.12);
+  --maxw:1180px;
+  --display:"Cinzel",serif;
+  --body:"Cormorant Garamond",serif;
+  --ar-body:"Amiri",serif;
+  --gold-foil:linear-gradient(120deg,#8a7320 0%,#c9a227 30%,#f1d79a 50%,#c9a227 70%,#8a7320 100%);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 720px at 50% -8%, rgba(201,162,39,.07), transparent 62%),
+    linear-gradient(180deg,var(--black-0) 0%, var(--black-1) 50%, var(--black-0) 100%);
+  background-attachment:fixed;
+  color:var(--ivory);
+  font-family:var(--body);
+  font-size:clamp(17px,1.1vw,19px);
+  font-weight:400;
+  line-height:1.75;
+  letter-spacing:.2px;
+  overflow-x:hidden;
+}
+html[lang="ar"] body{font-family:var(--ar-body);line-height:2;}
+html[lang="ar"] .display,
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{font-family:var(--ar-body);letter-spacing:0;}
+
+::selection{background:var(--gold);color:var(--black-0);}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;}
+
+/* ============================================================
+   TYPE / LAYOUT
+   ============================================================ */
+.display{font-family:var(--display);font-weight:400;line-height:1.1;}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(24px,6vw,72px);}
+section{position:relative;padding:clamp(110px,15vw,220px) 0;}
+
+.eyebrow{
+  font-family:var(--display);
+  font-size:.7rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);display:inline-block;margin:0 0 28px;
+}
+html[lang="ar"] .eyebrow{letter-spacing:.12em;}
+
+h2.title{
+  font-family:var(--display);
+  font-size:clamp(1.7rem,3.4vw,2.7rem);
+  font-weight:400;
+  letter-spacing:.16em;
+  margin:0 0 .55em;
+  color:var(--ivory-hi);
+}
+html[lang="ar"] h2.title{letter-spacing:0;}
+
+.lede{
+  font-size:clamp(1.1rem,1.5vw,1.35rem);
+  font-weight:300;
+  color:var(--muted);
+  max-width:60ch;
+}
+
+/* hairline rules */
+.rule{height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--hair),transparent);border:0;margin:0;}
+.rule-short{width:60px;height:1px;background:var(--gold);opacity:.6;border:0;margin:0 0 34px;}
+html[lang="ar"] .rule-short{margin-left:auto;}
+
+/* single restrained shimmer */
+.shimmer{position:relative;background:none;}
+.shimmer::after{
+  content:attr(data-text);
+  position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 38%,rgba(241,215,154,.7) 50%,transparent 62%);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  pointer-events:none;opacity:0;
+}
+.shimmer.go::after{animation:sweep 2.6s ease forwards;}
+@keyframes sweep{0%{background-position:140% 0;opacity:0;}20%{opacity:1;}100%{background-position:-40% 0;opacity:0;}}
+
+/* ============================================================
+   SLIM SCROLL PROGRESS
+   ============================================================ */
+#progress-track{position:fixed;top:0;left:0;right:0;height:1px;z-index:120;background:rgba(201,162,39,.08);}
+#progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi));}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .5s ease, box-shadow .5s ease, padding .5s ease;
+  padding:26px 0;
+}
+header.scrolled{
+  background:rgba(10,10,10,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--hair-soft);
+  padding:14px 0;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.brand{display:flex;align-items:center;gap:16px;}
+.monogram{width:40px;height:40px;flex:none;}
+.brand-name{font-family:var(--display);font-weight:500;font-size:.98rem;letter-spacing:.26em;color:var(--ivory-hi);}
+.brand-sub{font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-family:var(--display);}
+html[lang="ar"] .brand-name,html[lang="ar"] .brand-sub{letter-spacing:0;}
+
+.nav-links{display:flex;align-items:center;gap:38px;}
+.nav-links a{
+  font-family:var(--display);font-size:.74rem;font-weight:400;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);position:relative;padding:4px 0;transition:color .4s;
+}
+html[lang="ar"] .nav-links a{letter-spacing:0;font-size:.95rem;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:0;background:var(--gold);transition:width .45s ease;}
+.nav-links a:hover{color:var(--gold-hi);}
+.nav-links a:hover::after{width:100%;}
+
+.lang-toggle{
+  display:inline-flex;align-items:center;font-family:var(--display);font-size:.72rem;
+  letter-spacing:.14em;color:var(--muted);gap:0;
+}
+.lang-toggle button{
+  background:transparent;border:0;color:var(--muted);cursor:pointer;
+  padding:6px 10px;font:inherit;letter-spacing:.14em;transition:color .4s;
+}
+.lang-toggle button.active{color:var(--gold-hi);}
+.lang-toggle .sep{width:1px;height:14px;background:var(--hair);}
+
+.menu-btn{display:none;background:none;border:0;color:var(--gold);cursor:pointer;}
+
+/* ============================================================
+   HERO — serene
+   ============================================================ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding-top:120px;overflow:hidden;
+}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.6;}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+
+/* faint sun-disk of Ra — thin, slow, restrained */
+.ra{position:absolute;top:6%;left:50%;width:min(70vw,560px);transform:translate(-50%,30px);z-index:0;opacity:.5;}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 200s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* faint horizon */
+.horizon{position:absolute;left:0;right:0;bottom:0;z-index:0;width:100%;opacity:.5;}
+
+.hero-inner{position:relative;z-index:5;max-width:840px;}
+
+.cartouche-wrap{display:flex;justify-content:center;margin-bottom:30px;}
+.cartouche{width:min(74vw,440px);height:auto;overflow:visible;}
+.cartouche .frame{
+  fill:none;stroke:var(--gold);stroke-width:1.2;
+  stroke-dasharray:1100;stroke-dashoffset:1100;opacity:.85;
+}
+.cartouche.draw .frame{animation:draw 3.4s cubic-bezier(.4,0,.2,1) forwards .4s;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.cartouche .name{font-family:var(--display);font-weight:400;fill:var(--gold-hi);letter-spacing:.14em;opacity:0;}
+.cartouche.draw .name{animation:soft 1.6s ease forwards 2.6s;}
+html[lang="ar"] .cartouche .name{font-family:var(--ar-body);letter-spacing:0;}
+@keyframes soft{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-title{
+  font-family:var(--display);font-weight:400;font-size:clamp(.78rem,1.4vw,1rem);
+  letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+  margin:0 0 34px;opacity:0;
+}
+html[lang="ar"] .hero-title{letter-spacing:.06em;}
+.hero-tagline{
+  font-family:var(--body);font-style:italic;font-weight:300;
+  font-size:clamp(1.7rem,3.6vw,2.9rem);
+  color:var(--ivory-hi);margin:0 auto 22px;max-width:22ch;line-height:1.25;opacity:0;
+}
+html[lang="ar"] .hero-tagline{font-style:normal;}
+.hero-sub{color:var(--muted);font-weight:300;max-width:50ch;margin:0 auto 48px;opacity:0;font-size:1.12rem;}
+
+.hero-rev{animation:soft 1.4s ease forwards;}
+.d1{animation-delay:2.9s;} .d2{animation-delay:3.15s;} .d3{animation-delay:3.4s;} .d4{animation-delay:3.65s;}
+
+.cta-row{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;opacity:0;}
+.btn{
+  font-family:var(--display);font-weight:400;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:15px 38px;cursor:pointer;transition:color .45s, background .45s, border-color .45s;
+  display:inline-flex;align-items:center;gap:10px;
+}
+html[lang="ar"] .btn{letter-spacing:.04em;font-size:.95rem;}
+.btn-gold{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);}
+.btn-gold:hover{background:var(--gold);color:var(--black-0);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--hair-soft);}
+.btn-ghost:hover{color:var(--gold-hi);border-color:var(--hair);}
+
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:6;color:var(--gold);opacity:.5;animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+/* ============================================================
+   REVEAL — slow, gentle
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.4s cubic-bezier(.22,.7,.2,1), transform 1.4s cubic-bezier(.22,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.delay-1{transition-delay:.15s;} .reveal.delay-2{transition-delay:.3s;}
+.reveal.delay-3{transition-delay:.45s;} .reveal.delay-4{transition-delay:.6s;}
+
+/* ============================================================
+   MANIFESTO
+   ============================================================ */
+#manifesto{text-align:center;}
+#manifesto .wrap{max-width:920px;}
+.manifesto-mark{margin:0 auto 44px;width:30px;color:var(--gold);opacity:.7;}
+.manifesto-quote{
+  font-family:var(--body);font-size:clamp(1.4rem,3vw,2.3rem);font-style:italic;font-weight:300;
+  line-height:1.5;color:var(--ivory);
+}
+html[lang="ar"] .manifesto-quote{font-style:normal;line-height:1.8;}
+.manifesto-quote b{font-style:normal;color:var(--gold-hi);font-weight:400;}
+
+/* ============================================================
+   CLIENTS — airy, hairline-separated
+   ============================================================ */
+.clients-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  margin-top:64px;border-top:1px solid var(--hair-soft);border-left:1px solid var(--hair-soft);
+}
+.client{
+  border-bottom:1px solid var(--hair-soft);border-right:1px solid var(--hair-soft);
+  min-height:128px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-weight:400;font-size:clamp(.74rem,1vw,.92rem);
+  letter-spacing:.12em;color:var(--muted);text-align:center;padding:22px;
+  transition:color .5s, background .5s;
+}
+html[lang="ar"] .client{letter-spacing:0;}
+.client:hover{color:var(--gold-hi);background:rgba(201,162,39,.04);}
+
+/* ============================================================
+   SIGNATURE WORKS — minimal hairline cards
+   ============================================================ */
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair-soft);
+  margin-top:66px;border:1px solid var(--hair-soft);}
+.work-card{
+  position:relative;background:var(--black-0);
+  padding:clamp(40px,5vw,68px) clamp(34px,4vw,56px);
+  transition:background .6s;display:flex;flex-direction:column;
+}
+.work-card:hover{background:var(--black-1);}
+.work-num{font-family:var(--display);font-size:.72rem;letter-spacing:.3em;color:var(--gold-deep);margin-bottom:26px;}
+.work-icon{width:38px;height:38px;color:var(--gold);margin-bottom:26px;opacity:.85;transition:opacity .6s, transform .6s;}
+.work-card:hover .work-icon{opacity:1;transform:translateY(-2px);}
+.work-card .work-cat{font-family:var(--display);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+html[lang="ar"] .work-card .work-cat,html[lang="ar"] .work-num{letter-spacing:.06em;}
+.work-card h3{font-family:var(--display);font-size:1.3rem;font-weight:400;letter-spacing:.04em;margin:0 0 16px;color:var(--ivory-hi);}
+.work-card p{color:var(--muted);font-weight:300;margin:0;font-size:1.04rem;}
+
+/* ============================================================
+   SERVICES — airy list
+   ============================================================ */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair-soft);
+  margin-top:66px;border:1px solid var(--hair-soft);}
+.service{
+  text-align:center;padding:clamp(36px,4vw,52px) 24px;background:var(--black-0);transition:background .5s;
+}
+.service:hover{background:var(--black-1);}
+.service-icon{width:34px;height:34px;margin:0 auto 22px;color:var(--gold);opacity:.85;transition:opacity .5s, transform .5s;}
+.service:hover .service-icon{opacity:1;transform:translateY(-2px);}
+.service h4{font-family:var(--display);font-size:.92rem;font-weight:400;letter-spacing:.08em;margin:0 0 10px;color:var(--ivory-hi);}
+.service p{font-size:.95rem;font-weight:300;color:var(--muted);margin:0;}
+
+/* ============================================================
+   STATS — light, hairline-divided
+   ============================================================ */
+.stats-grid{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:0;text-align:center;align-items:center;}
+.stat{padding:24px clamp(16px,4vw,48px);}
+.stat .num{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--gold-hi);letter-spacing:.04em;}
+.stat .label{font-family:var(--display);letter-spacing:.26em;text-transform:uppercase;font-size:.68rem;color:var(--muted);margin-top:18px;}
+html[lang="ar"] .stat .label{letter-spacing:.04em;font-size:.92rem;}
+.stars{color:var(--gold);font-size:.95rem;letter-spacing:.5em;margin-top:14px;}
+.stat-divider{height:74px;background:var(--hair-soft);}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{text-align:center;}
+#contact .wrap{max-width:820px;}
+.contact-cartouche{width:min(82vw,560px);margin:54px auto 18px;position:relative;display:block;}
+.contact-cartouche svg{width:100%;height:auto;overflow:visible;}
+.contact-email-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.contact-email{
+  font-family:var(--display);font-weight:400;font-size:clamp(1rem,2.4vw,1.5rem);
+  color:var(--gold-hi);letter-spacing:.06em;word-break:break-word;transition:color .4s, text-shadow .4s;
+}
+html[lang="ar"] .contact-email{letter-spacing:0;}
+.contact-cartouche:hover .contact-email{color:var(--ivory-hi);text-shadow:0 0 16px rgba(241,215,154,.4);}
+.contact-site{margin-top:40px;font-family:var(--display);letter-spacing:.28em;text-transform:uppercase;font-size:.74rem;color:var(--muted);}
+html[lang="ar"] .contact-site{letter-spacing:.04em;}
+.contact-site a{color:var(--gold);transition:color .4s;}
+.contact-site a:hover{color:var(--gold-hi);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{padding:clamp(70px,9vw,110px) 0 64px;text-align:center;}
+.footer-glyphs{display:flex;justify-content:center;gap:40px;color:var(--gold);margin-bottom:36px;flex-wrap:wrap;opacity:.55;}
+.footer-glyphs svg{width:24px;height:24px;transition:opacity .4s, transform .4s;}
+.footer-glyphs svg:hover{opacity:1;transform:translateY(-3px);}
+.footer-name{font-family:var(--display);font-weight:500;letter-spacing:.3em;color:var(--ivory-hi);font-size:1rem;}
+html[lang="ar"] .footer-name{letter-spacing:.04em;}
+.footer-tag{color:var(--muted);font-style:italic;font-weight:300;margin-top:12px;}
+html[lang="ar"] .footer-tag{font-style:normal;}
+.footer-fine{margin-top:26px;font-size:.74rem;font-weight:300;color:rgba(156,149,136,.55);letter-spacing:.06em;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1000px){
+  .clients-grid{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:760px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:min(78vw,300px);
+    flex-direction:column;justify-content:center;gap:40px;
+    background:rgba(10,10,10,.97);backdrop-filter:blur(14px);
+    transform:translateX(100%);transition:transform .5s ease;padding:40px;
+    border-left:1px solid var(--hair-soft);
+  }
+  html[dir="rtl"] .nav-links{right:auto;left:0;transform:translateX(-100%);border-left:0;border-right:1px solid var(--hair-soft);}
+  .nav-links.open{transform:translateX(0);}
+  .menu-btn{display:block;z-index:101;}
+  .works-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr;}
+  .stat-divider{height:1px;width:60px;margin:0 auto;}
+}
+@media(max-width:480px){
+  .clients-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  .reveal{opacity:1;transform:none;}
+  .cartouche .frame{stroke-dashoffset:0;}
+  .cartouche .name,.hero-title,.hero-tagline,.hero-sub,.cta-row{opacity:1!important;}
+  .rays{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-track"><div id="progress-bar"></div></div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#hero" aria-label="Hassan Zeyad — home">
+      <svg class="monogram" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <circle cx="30" cy="30" r="28" stroke="#c9a227" stroke-width="1"/>
+        <g stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <ellipse cx="30" cy="23" rx="5.5" ry="6"/>
+          <path d="M30 29v15M23 33h14"/>
+        </g>
+      </svg>
+      <span>
+        <span class="brand-name display">HASSAN ZEYAD</span><br>
+        <span class="brand-sub" data-en="Translator · Localizer" data-ar="مترجم · مُعرِّب">Translator · Localizer</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#manifesto" data-en="Ethos" data-ar="الرؤية">Ethos</a>
+      <a href="#clients" data-en="Clients" data-ar="العملاء">Clients</a>
+      <a href="#works" data-en="Works" data-ar="الأعمال">Works</a>
+      <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-en" class="active" type="button">EN</button>
+        <span class="sep"></span>
+        <button id="btn-ar" type="button">AR</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" type="button">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <canvas id="dust"></canvas>
+
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="ra" viewBox="0 0 560 560" fill="none">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f1d79a" stop-opacity="0.35"/>
+          <stop offset="45%" stop-color="#c9a227" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="280" cy="280" r="200" fill="url(#sunGlow)"/>
+      <g class="rays" stroke="#c9a227" stroke-width="0.8" opacity="0.45">
+        <path d="M280 280 L280 70"/><path d="M280 280 L383 96"/><path d="M280 280 L464 177"/>
+        <path d="M280 280 L490 280"/><path d="M280 280 L464 383"/><path d="M280 280 L383 464"/>
+        <path d="M280 280 L280 490"/><path d="M280 280 L177 464"/><path d="M280 280 L96 383"/>
+        <path d="M280 280 L70 280"/><path d="M280 280 L96 177"/><path d="M280 280 L177 96"/>
+      </g>
+      <circle cx="280" cy="280" r="84" fill="none" stroke="#c9a227" stroke-width="1" opacity="0.7"/>
+    </svg>
+
+    <svg class="horizon" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0 180 L0 150 L420 54 L840 150 L1140 70 L1440 150 L1440 180 Z" fill="#0d0d0d"/>
+      <path d="M0 165 L420 54 L840 150 L1140 70 L1440 150" fill="none" stroke="#c9a227" stroke-width="0.6" opacity="0.35"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner wrap">
+    <div class="cartouche-wrap">
+      <svg class="cartouche" id="cartouche" viewBox="0 0 480 150" role="img" aria-label="Hassan Zeyad">
+        <path class="frame" d="M95 35 H385 a40 40 0 0 1 0 80 H95 a40 40 0 0 1 0 -80 Z"/>
+        <line class="frame" x1="420" y1="75" x2="448" y2="75"/>
+        <line class="frame" x1="32" y1="75" x2="60" y2="75"/>
+        <text class="name en-name" x="240" y="88" text-anchor="middle" font-size="34">HASSAN ZEYAD</text>
+        <text class="name ar-name" x="240" y="92" text-anchor="middle" font-size="40" style="display:none">حسن زياد</text>
+      </svg>
+    </div>
+
+    <p class="hero-title" id="heroTitle" data-en="English → Arabic Translator · Localizer · Content Writer"
+       data-ar="مترجم من الإنجليزية إلى العربية · مُعرِّب · كاتب محتوى">
+       English → Arabic Translator · Localizer · Content Writer
+    </p>
+
+    <p class="hero-tagline" id="heroTagline" data-en="Words carved to last." data-ar="كلماتٌ نُقِشت لتبقى.">
+       Words carved to last.
+    </p>
+
+    <p class="hero-sub" id="heroSub"
+       data-en="Translation with the weight of millennia — bridging English and Arabic with the precision of a scribe and the soul of a storyteller."
+       data-ar="ترجمةٌ بثقل آلاف السنين — تَصِل بين الإنجليزية والعربية بدقّة الكاتب وروح الراوي.">
+       Translation with the weight of millennia — bridging English and Arabic with the precision of a scribe and the soul of a storyteller.
+    </p>
+
+    <div class="cta-row" id="ctaRow">
+      <a class="btn btn-gold" href="#works" data-en="View Work" data-ar="استعرض الأعمال">View Work</a>
+      <a class="btn btn-ghost" href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#manifesto" aria-label="Scroll">
+    <svg width="22" height="36" viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="24" height="38" rx="12"/><line x1="13" y1="8" x2="13" y2="15"/></svg>
+  </a>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ MANIFESTO ============ -->
+<section id="manifesto">
+  <div class="wrap">
+    <svg class="manifesto-mark reveal" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v15M6 19h12"/></svg>
+    <p class="eyebrow reveal" data-en="The Ethos" data-ar="الرؤية">The Ethos</p>
+    <p class="manifesto-quote reveal delay-1"
+       data-en="Every language is a temple. I do not merely translate words — I carry meaning across the river, preserving its <b>tone, cadence and intent</b> so a brand speaks to the Arabic heart as if it were born there."
+       data-ar="كلُّ لغةٍ معبد. أنا لا أنقل الكلمات فحسب — بل أحمل المعنى عبر النهر، حافظًا على <b>نبرته وإيقاعه ومقصده</b> حتى تُخاطب العلامةُ القلبَ العربيَّ وكأنها وُلِدت فيه.">
+       Every language is a temple. I do not merely translate words — I carry meaning across the river, preserving its <b>tone, cadence and intent</b> so a brand speaks to the Arabic heart as if it were born there.
+    </p>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ CLIENTS ============ -->
+<section id="clients">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-en="Selected Clients" data-ar="عملاء مختارون">Selected Clients</p>
+    <div class="rule-short reveal"></div>
+    <h2 class="title shimmer reveal" data-shimmer data-text="Trusted to Speak" data-en="Trusted to Speak" data-ar="موضع الثقة">Trusted to Speak</h2>
+    <p class="lede reveal delay-1" data-en="Global institutions, beloved brands and cultural pioneers — entrusting their Arabic voice."
+       data-ar="مؤسسات عالمية وعلامات محبوبة وروّاد ثقافة — ائتمنوني على صوتهم العربي.">
+       Global institutions, beloved brands and cultural pioneers — entrusting their Arabic voice.
+    </p>
+    <div class="clients-grid reveal delay-2" id="clientsGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ SIGNATURE WORKS ============ -->
+<section id="works">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-en="Signature Works" data-ar="أعمال مميزة">Signature Works</p>
+    <div class="rule-short reveal"></div>
+    <h2 class="title shimmer reveal" data-shimmer data-text="Masterpieces in Two Tongues" data-en="Masterpieces in Two Tongues" data-ar="روائعُ بلسانَين">Masterpieces in Two Tongues</h2>
+    <div class="works-grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-en="The Craft" data-ar="الحِرفة">The Craft</p>
+    <div class="rule-short reveal"></div>
+    <h2 class="title shimmer reveal" data-shimmer data-text="Services" data-en="Services" data-ar="الخدمات">Services</h2>
+    <p class="lede reveal delay-1" data-en="A full repertoire of language services — each rendered with quiet, museum-grade care."
+       data-ar="مجموعةٌ كاملة من خدمات اللغة — كلٌّ منها يُصاغ بعنايةٍ هادئة بمستوى المتاحف.">
+       A full repertoire of language services — each rendered with quiet, museum-grade care.
+    </p>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ STATS ============ -->
+<section id="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="num">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="label" data-en="Average Rating" data-ar="متوسط التقييم">Average Rating</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat reveal delay-1">
+        <div class="num"><span class="count" data-target="2250">0</span>+</div>
+        <div class="label" data-en="Verified Reviews" data-ar="تقييم موثَّق">Verified Reviews</div>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat reveal delay-2">
+        <div class="num" style="font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.12em;" data-en="TOP RATED" data-ar="الأعلى تقييمًا">TOP RATED</div>
+        <div class="label" data-en="Seller on Fiverr" data-ar="بائع على Fiverr">Seller on Fiverr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal" data-en="Correspondence" data-ar="للتواصل">Correspondence</p>
+    <div class="rule-short reveal" style="margin-left:auto;margin-right:auto;"></div>
+    <h2 class="title shimmer reveal delay-1" data-shimmer data-text="Let Your Words Endure" data-en="Let Your Words Endure" data-ar="لِتَخلُد كلماتُك">Let Your Words Endure</h2>
+    <p class="lede reveal delay-1" style="margin:0 auto;" data-en="A manuscript, a brand, a game or a report that deserves a flawless Arabic voice? Inscribe your name."
+       data-ar="مخطوطة أو علامة أو لعبة أو تقرير يستحق صوتًا عربيًّا لا تشوبه شائبة؟ انقُش اسمك.">
+       A manuscript, a brand, a game or a report that deserves a flawless Arabic voice? Inscribe your name.
+    </p>
+
+    <a href="mailto:hassanzeyad942@gmail.com" class="contact-cartouche reveal delay-2" aria-label="Email Hassan Zeyad">
+      <svg viewBox="0 0 560 110" role="img">
+        <path d="M70 25 H490 a30 30 0 0 1 0 60 H70 a30 30 0 0 1 0 -60 Z" fill="none" stroke="#c9a227" stroke-width="1.1"/>
+        <line x1="512" y1="55" x2="536" y2="55" stroke="#c9a227" stroke-width="1.1"/>
+        <line x1="24" y1="55" x2="48" y2="55" stroke="#c9a227" stroke-width="1.1"/>
+      </svg>
+      <span class="contact-email-wrap"><span class="contact-email">hassanzeyad942@gmail.com</span></span>
+    </a>
+
+    <p class="contact-site reveal delay-3">
+      <a href="https://hassanzeyad.com" target="_blank" rel="noopener">hassanzeyad.com</a>
+    </p>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-glyphs" id="footerGlyphs"></div>
+    <div class="footer-name display">HASSAN ZEYAD</div>
+    <p class="footer-tag" data-en="Premium English to Arabic Translation — Words carved to last."
+       data-ar="ترجمة احترافية من الإنجليزية إلى العربية — كلماتٌ نُقِشت لتبقى.">
+       Premium English to Arabic Translation — Words carved to last.
+    </p>
+    <p class="footer-fine" data-en="© 2026 Hassan Zeyad · Top Rated Seller on Fiverr · 4.9★ from 2,250+ reviews"
+       data-ar="© 2026 حسن زياد · بائع الأعلى تقييمًا على Fiverr · 4.9★ من أكثر من 2,250 تقييمًا">
+       © 2026 Hassan Zeyad · Top Rated Seller on Fiverr · 4.9★ from 2,250+ reviews
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ============ DELICATE INLINE SVG MOTIFS (thin line-art) ============ */
+const SVG = {
+  ankh:`<svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><ellipse cx="12" cy="8" rx="5" ry="6"/><path d="M12 14v15M6 19h12"/></svg>`,
+  eye:`<svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M2 10c5-7 16-7 22 0M2 10c5 7 16 7 22 0"/><circle cx="13" cy="10" r="3"/><path d="M13 16v4l-4 3M24 11c3 0 5 2 5 5"/></svg>`,
+  lotus:`<svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M16 24V7M16 24c-3-7-9-9-13-8 2 6 7 9 13 8ZM16 24c3-7 9-9 13-8-2 6-7 9-13 8ZM16 24c-2-7-5-12-9-14 0 7 3 12 9 14ZM16 24c2-7 5-12 9-14 0 7-3 12-9 14Z"/></svg>`,
+  sun:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M7 7l2 2M23 23l2 2M25 7l-2 2M9 23l-2 2"/></svg>`,
+  feather:`<svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M12 31V6c0-3 3-4 5-2 3 3 2 11-1 16-1 2-3 4-4 5-1-1-3-3-4-5C5 15 4 7 7 4c2-2 5-1 5 2"/><path d="M12 13h4"/></svg>`,
+  djed:`<svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M10 4v24M3 9h14M3 13h14M3 17h14M5 28h10"/></svg>`,
+  game:`<svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="6" width="28" height="14" rx="7"/><path d="M9 11v4M7 13h4M21 12h.01M25 15h.01"/></svg>`,
+  book:`<svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M16 6C12 3 6 3 3 5v18c3-2 9-2 13 1 4-3 10-3 13-1V5c-3-2-9-2-13 1ZM16 6v18"/></svg>`,
+  coins:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><ellipse cx="16" cy="9" rx="11" ry="4.5"/><path d="M5 9v8c0 2.7 4.9 4.8 11 4.8s11-2.1 11-4.8V9M5 17v6c0 2.7 4.9 4.8 11 4.8s11-2.1 11-4.8v-6"/></svg>`,
+  globe:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c4 4 4 22 0 26M16 3c-4 4-4 22 0 26M6 8c6 4 14 4 20 0M6 24c6-4 14-4 20 0"/></svg>`,
+  doc:`<svg viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M6 2h12l6 6v22H6Z"/><path d="M18 2v6h6M11 16h8M11 21h8M11 26h5"/></svg>`,
+  pen:`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28l3-9L23 3l6 6L13 25Z"/><path d="M19 7l6 6M4 28l6-2"/></svg>`,
+  scroll:`<svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M7 4h18a3 3 0 0 1 0 6H10"/><path d="M7 4a3 3 0 0 0 0 6v12a3 3 0 0 0 3 3h15a3 3 0 0 0 0-6"/><path d="M13 14h9M13 18h6"/></svg>`
+};
+
+/* ============ CLIENTS ============ */
+const clients=["UNICEF","Special Olympics","Talabat","KIA","Holiday Inn","Novotel","Al Rajhi Capital","DEWA","Fugro","Kaspersky","Hostinger","Park Inn by Radisson"];
+const clientsAr=["يونيسف","الأولمبياد الخاص","طلبات","كيا","هوليداي إن","نوفوتيل","الراجحي المالية","ديوا","فوغرو","كاسبرسكي","هوستنجر","بارك إن باي راديسون"];
+document.getElementById('clientsGrid').innerHTML=clients.map((c,i)=>`<div class="client"><span data-en="${c}" data-ar="${clientsAr[i]}">${c}</span></div>`).join('');
+
+/* ============ WORKS ============ */
+const works=[
+  {icon:SVG.game, cat:{en:"Game Localization",ar:"توطين الألعاب"}, t:{en:"Escape from Tarkov",ar:"إسكيب فروم تاركوف"},
+   p:{en:"Full Arabic localization of the acclaimed hardcore shooter — interface, lore and combat dialogue tuned for immersion.",
+      ar:"توطين عربي كامل للعبة الرماية الواقعية الشهيرة — الواجهة والسرد وحوارات القتال مضبوطة للانغماس."}},
+  {icon:SVG.book, cat:{en:"Literary Translation",ar:"الترجمة الأدبية"}, t:{en:"Kirkus-Starred Fantasy Trilogy",ar:"ثلاثية فانتازيا بنجمة كيركوس"},
+   p:{en:"A three-volume epic carried into Arabic with its voice, rhythm and wonder intact — earning a coveted Kirkus star.",
+      ar:"ملحمةٌ من ثلاثة أجزاء نُقِلت إلى العربية بصوتها وإيقاعها ودهشتها كاملةً — فنالت نجمة كيركوس المرموقة."}},
+  {icon:SVG.coins, cat:{en:"Corporate & Financial",ar:"المؤسسية والمالية"}, t:{en:"Annual Reports & Investor Docs",ar:"التقارير السنوية ووثائق المستثمرين"},
+   p:{en:"Precise, regulation-aware translation of annual reports, prospectuses and investor communications for leading institutions.",
+      ar:"ترجمة دقيقة وملتزمة بالأنظمة للتقارير السنوية والنشرات ومراسلات المستثمرين لكبرى المؤسسات."}},
+  {icon:SVG.globe, cat:{en:"Transcreation",ar:"الترجمة الإبداعية"}, t:{en:"Global Brand Transcreation",ar:"ترجمة إبداعية للعلامات"},
+   p:{en:"Reimagining global campaigns for the Arab market — preserving emotion and intent so brands feel native, never translated.",
+      ar:"إعادة صياغة الحملات العالمية للسوق العربي — مع الحفاظ على المشاعر والمقصد لتبدو العلامة أصيلة لا مُترجَمة."}}
+];
+document.getElementById('worksGrid').innerHTML=works.map((w,i)=>
+  `<article class="work-card reveal">
+     <div class="work-num">${String(i+1).padStart(2,'0')} / 04</div>
+     <div class="work-icon">${w.icon}</div>
+     <div class="work-cat" data-en="${w.cat.en}" data-ar="${w.cat.ar}">${w.cat.en}</div>
+     <h3 data-en="${w.t.en}" data-ar="${w.t.ar}">${w.t.en}</h3>
+     <p data-en="${w.p.en.replace(/"/g,'&quot;')}" data-ar="${w.p.ar.replace(/"/g,'&quot;')}">${w.p.en}</p>
+   </article>`).join('');
+
+/* ============ SERVICES ============ */
+const services=[
+  {icon:SVG.doc, t:{en:"Document Translation",ar:"ترجمة المستندات"}, p:{en:"Faithful, polished English ↔ Arabic.",ar:"ترجمة أمينة مصقولة بين اللغتين."}},
+  {icon:SVG.globe, t:{en:"Localization",ar:"التعريب"}, p:{en:"Software and web, adapted for Arab audiences.",ar:"برمجيات ومواقع مهيّأة للجمهور العربي."}},
+  {icon:SVG.pen, t:{en:"Transcreation",ar:"الترجمة الإبداعية"}, p:{en:"Campaigns reborn with emotion intact.",ar:"حملات تُبعث بمشاعرها كاملة."}},
+  {icon:SVG.scroll, t:{en:"Content Writing",ar:"كتابة المحتوى"}, p:{en:"Original Arabic copy with craft and voice.",ar:"محتوى عربي أصيل بحرفية وصوت."}},
+  {icon:SVG.game, t:{en:"Game Localization",ar:"توطين الألعاب"}, p:{en:"Immersive Arabic for play.",ar:"عربيةٌ غامرة للّعب."}},
+  {icon:SVG.book, t:{en:"Literary Translation",ar:"الترجمة الأدبية"}, p:{en:"Prose carried across with its soul.",ar:"نصوص تُنقَل بروحها كاملة."}},
+  {icon:SVG.coins, t:{en:"Corporate & Financial",ar:"المؤسسية والمالية"}, p:{en:"Reports, precise and compliant.",ar:"تقارير بدقة والتزام تام."}},
+  {icon:SVG.feather, t:{en:"Editing & Proofreading",ar:"التحرير والتدقيق"}, p:{en:"A scribe's final, flawless eye.",ar:"لمسة الكاتب الأخيرة المتقنة."}}
+];
+document.getElementById('servicesGrid').innerHTML=services.map(s=>
+  `<div class="service reveal">
+     <div class="service-icon">${s.icon}</div>
+     <h4 data-en="${s.t.en}" data-ar="${s.t.ar}">${s.t.en}</h4>
+     <p data-en="${s.p.en}" data-ar="${s.p.ar}">${s.p.en}</p>
+   </div>`).join('');
+
+/* ============ FOOTER GLYPHS ============ */
+document.getElementById('footerGlyphs').innerHTML=[SVG.ankh,SVG.eye,SVG.lotus,SVG.sun,SVG.feather,SVG.djed].join('');
+
+/* ============ LANGUAGE TOGGLE ============ */
+const htmlEl=document.documentElement;
+function setLang(lang){
+  const ar=lang==='ar';
+  htmlEl.lang=lang; htmlEl.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const val=ar?el.getAttribute('data-ar'):el.getAttribute('data-en');
+    if(val!=null) el.innerHTML=val;
+  });
+  document.querySelectorAll('[data-shimmer]').forEach(el=>{
+    el.setAttribute('data-text', ar?el.getAttribute('data-ar'):el.getAttribute('data-en'));
+  });
+  document.querySelector('.en-name').style.display=ar?'none':'block';
+  document.querySelector('.ar-name').style.display=ar?'block':'none';
+  document.getElementById('btn-en').classList.toggle('active',!ar);
+  document.getElementById('btn-ar').classList.toggle('active',ar);
+  try{localStorage.setItem('hz-lang',lang);}catch(e){}
+}
+document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+document.getElementById('btn-ar').addEventListener('click',()=>setLang('ar'));
+try{const saved=localStorage.getItem('hz-lang'); if(saved) setLang(saved);}catch(e){}
+
+/* ============ MOBILE MENU ============ */
+const navLinks=document.getElementById('navLinks');
+document.getElementById('menuBtn').addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ============ HEADER + PROGRESS + GENTLE PARALLAX ============ */
+const header=document.getElementById('site-header');
+const bar=document.getElementById('progress-bar');
+const ra=document.querySelector('.ra');
+let ticking=false;
+function onScroll(){
+  if(!ticking){
+    requestAnimationFrame(()=>{
+      const y=window.scrollY;
+      header.classList.toggle('scrolled',y>40);
+      const h=document.documentElement.scrollHeight-window.innerHeight;
+      bar.style.width=(h>0?(y/h*100):0)+'%';
+      if(ra && y<window.innerHeight*1.2) ra.style.transform=`translate(-50%, ${30 - y*0.08}px)`;
+      ticking=false;
+    });
+    ticking=true;
+  }
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+/* ============ REVEAL + SINGLE SHIMMER + COUNTER ============ */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.hasAttribute('data-shimmer')){
+        setTimeout(()=>{e.target.classList.add('go'); setTimeout(()=>e.target.classList.remove('go'),2800);},400);
+      }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.16, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.target;
+      if(reduce){el.textContent=target.toLocaleString();cio.unobserve(el);return;}
+      let cur=0;const step=target/120;
+      const tick=()=>{cur+=step; if(cur<target){el.textContent=Math.floor(cur).toLocaleString();requestAnimationFrame(tick);} else el.textContent=target.toLocaleString();};
+      tick(); cio.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.count').forEach(c=>cio.observe(c));
+
+/* ============ CARTOUCHE DRAW ============ */
+window.addEventListener('load',()=>document.getElementById('cartouche').classList.add('draw'));
+
+/* ============ FAINT, SPARSE GOLD-DUST ============ */
+(function(){
+  if(reduce) return;
+  const c=document.getElementById('dust'); if(!c) return;
+  const ctx=c.getContext('2d');
+  let w,h,parts=[];
+  function resize(){
+    const hero=document.getElementById('hero');
+    w=c.width=hero.offsetWidth; h=c.height=hero.offsetHeight;
+    const count=Math.min(26, Math.floor(w*h/52000));
+    parts=Array.from({length:count},spawn);
+  }
+  function spawn(){return{x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+0.3,vx:(Math.random()-0.5)*0.1,vy:-(Math.random()*0.18+0.04),a:Math.random()*0.35+0.05,da:(Math.random()-0.5)*0.005};}
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.a+=p.da;
+      if(p.a<0.03||p.a>0.4)p.da*=-1;
+      if(p.y<-5){p.y=h+5;p.x=Math.random()*w;}
+      ctx.beginPath();
+      ctx.fillStyle=`rgba(201,162,39,${p.a})`;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',resize);
+  resize();frame();
+})();
+</script>
+</body>
+</html>
